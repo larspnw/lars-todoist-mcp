@@ -13,15 +13,22 @@ An MCP (Model Context Protocol) server that exposes the Todoist REST API v1 as 3
 ### 1. Clone and build
 
 ```bash
-git clone https://github.com/larsontodoist/lars-todoist-mcp.git
+git clone https://github.com/larspnw/lars-todoist-mcp.git
 cd lars-todoist-mcp
 npm install
 npm run build
 ```
 
-### 2. Configure your API token
+### 2. Get your Todoist API token
 
-Get your API token from [Todoist Settings > Integrations > Developer](https://app.todoist.com/app/settings/integrations/developer).
+1. Log in to [Todoist](https://todoist.com) (web or desktop app)
+2. Go to **Settings** > **Integrations** > **Developer** ([direct link](https://app.todoist.com/app/settings/integrations/developer))
+3. Your **API token** is displayed at the top of the page — copy it
+4. Keep this token secret. It grants full access to your Todoist account.
+
+> If you don't see the Developer tab, go to **Settings** > **Integrations** and scroll down to find the developer/API token section.
+
+### 3. Configure the API token
 
 **Option A: Config file (recommended)**
 
@@ -39,7 +46,7 @@ export TODOIST_API_TOKEN="your-token-here"
 
 The server checks the config file first, then falls back to the environment variable.
 
-### 3. Add to Claude Code
+### 4. Add to Claude Code
 
 Add the server to your Claude Code MCP configuration at `~/.claude/settings.json`:
 
